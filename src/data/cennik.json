@@ -1,0 +1,19 @@
+{
+  "source": "Room Admin",
+  "site": "szafir",
+  "name": "Biały Szafir",
+  "region": "Rusinowo",
+  "updated": "2026-12-08",
+  "currency": "zł",
+  "unit": "za domek za dobę",
+  "types": [],
+  "periods": [],
+  "extras": [
+    {
+      "id": "rower",
+      "label": "Wypożyczenie roweru",
+      "price": 10,
+      "unit": "za rower za dobę"
+    }
+  ]
+}
