@@ -7,22 +7,27 @@ interface PageHeroProps {
   backgroundImage: string;
 }
 
+// Subpage header as on Biały Koral: wide photo, navy shade, title and text aligned left at the bottom.
 const PageHero = ({ title, description, backgroundImage }: PageHeroProps) => {
   const { pathname } = useLocation();
   const hero = routes.find((route) => route.path === pathname.replace(/\/$/, ""))?.hero;
+  const stem = hero?.file.replace(/\.jpg$/, "");
   return (
-    <section className="relative min-h-96 py-12 flex items-center justify-center overflow-hidden">
-      <picture>
-      {hero && <source media="(max-width: 767px)" srcSet={`/media/${hero.file.replace(/\.jpg$/, "")}-720.webp`} />}
-      <img src={hero ? `/media/${hero.file.replace(/\.jpg$/, "")}-1440.webp` : backgroundImage} srcSet={hero ? `/media/${hero.file.replace(/\.jpg$/, "")}-720.webp 720w, /media/${hero.file.replace(/\.jpg$/, "")}-1440.webp 1440w` : undefined} sizes="100vw" alt="" width={hero?.width} height={hero?.height} fetchPriority="high"
-        className="absolute inset-0 w-full h-full object-cover" />
-      </picture>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/40" />
-      <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold mb-6 drop-shadow-lg">{title}</h1>
-        <p className="text-lg opacity-90 max-w-2xl mx-auto drop-shadow-md">
-          {description}
-        </p>
+    <section className="relative isolate overflow-hidden bg-primary text-white">
+      <img
+        src={stem ? `/media/${stem}-1440.webp` : backgroundImage}
+        srcSet={stem ? `/media/${stem}-720.webp 720w, /media/${stem}-1440.webp 1440w` : undefined}
+        sizes="100vw"
+        alt=""
+        width={hero?.width}
+        height={hero?.height}
+        fetchPriority="high"
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary/85 via-primary/35 to-primary/10 md:bg-gradient-to-r md:from-primary/80 md:via-primary/35 md:to-transparent" />
+      <div className="container flex min-h-[17rem] flex-col justify-end px-5 pb-9 pt-24 md:min-h-[26rem] md:pb-14">
+        <h1 className="display-title max-w-4xl text-balance text-4xl leading-[1.05] [text-shadow:0_2px_14px_rgba(8,28,76,.55)] md:text-6xl">{title}</h1>
+        <p className="mt-4 max-w-2xl text-pretty text-white/95 [text-shadow:0_1px_8px_rgba(8,28,76,.7)] md:text-lg">{description}</p>
       </div>
     </section>
   );

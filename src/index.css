@@ -2,140 +2,72 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Enhanced design system for Biały Szafir - premium vacation cottage website */
+/* Biały Szafir – design system taken from Biały Koral (navy + sand, DM Sans).
+   The older cozy-* tokens are kept as aliases so existing classes keep working. */
 
 @layer base {
   :root {
-    /* Navy blue theme with warm yellow accents and light grays */
-    --background: 210 20% 98%;
-    --foreground: 252 65% 18%;
+    --background: 42 31% 96%;
+    --foreground: 222 53% 16%;
 
-    --card: 210 25% 97%;
-    --card-foreground: 252 65% 18%;
+    --card: 42 45% 99%;
+    --card-foreground: 222 53% 16%;
 
-    --popover: 210 25% 97%;
-    --popover-foreground: 252 65% 18%;
+    --popover: 42 45% 99%;
+    --popover-foreground: 222 53% 16%;
 
-    --primary: 252 65% 18%;
-    --primary-foreground: 210 25% 97%;
+    /* Navy */
+    --primary: 222.35294 80.95238% 16.47059%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 222 65% 24%;
 
-    --secondary: 210 25% 95%;
-    --secondary-foreground: 252 65% 18%;
+    /* Sand */
+    --secondary: 39 46% 89%;
+    --secondary-foreground: 222.35294 80.95238% 16.47059%;
 
-    --muted: 210 20% 96%;
-    --muted-foreground: 252 40% 35%;
+    --muted: 38 29% 92%;
+    --muted-foreground: 221 19% 34%;
 
-    --accent: 45 85% 65%;
-    --accent-foreground: 252 65% 18%;
+    /* Sea foam */
+    --accent: 161 22% 87%;
+    --accent-foreground: 222.35294 80.95238% 16.47059%;
 
-    --destructive: 0 70% 60%;
-    --destructive-foreground: 45 25% 97%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 210 20% 90%;
-    --input: 210 20% 90%;
-    --ring: 252 65% 18%;
+    --border: 39 20% 81%;
+    --input: 39 20% 81%;
+    --ring: 222 65% 36%;
 
-    /* Navy and gold design tokens with light grays */
-    --cozy-cream: 210 30% 98%;
-    --cozy-beige: 210 25% 95%;
-    --cozy-sage: 120 15% 75%;
-    --cozy-blue: 252 65% 18%;
-    --cozy-peach: 35 60% 85%;
-    --cozy-warm: 210 30% 93%;
-    --cozy-accent: 45 85% 65%;
-    --cozy-text: 252 65% 18%;
+    --radius: 0.625rem;
 
-    --radius: 0.875rem;
+    /* Aliases for older class names */
+    --cozy-cream: 42 31% 96%;
+    --cozy-beige: 39 46% 89%;
+    --cozy-sage: 161 22% 87%;
+    --cozy-blue: 222.35294 80.95238% 16.47059%;
+    --cozy-peach: 39 46% 89%;
+    --cozy-warm: 38 29% 92%;
+    --cozy-accent: 39 46% 89%;
+    --cozy-text: 222 53% 16%;
 
-    /* Enhanced navy and gold design tokens with light grays */
-    --hero-gradient: linear-gradient(135deg, hsl(252 65% 18%), hsl(45 85% 65%), hsl(210 25% 95%));
-    --hero-overlay: linear-gradient(135deg, hsl(252 65% 18% / 0.7), hsl(45 85% 45% / 0.6));
-    --section-bg: hsl(210 20% 98%);
-    --feature-bg: hsl(210 25% 96%);
-    --text-overlay: hsl(210 25% 97%);
-    --shadow-soft: 0 4px 25px hsl(252 65% 18% / 0.08);
-    --shadow-medium: 0 10px 40px hsl(252 65% 18% / 0.12);
-    --shadow-hover: 0 15px 50px hsl(252 65% 18% / 0.15);
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --glow-primary: 0 0 30px hsl(252 65% 18% / 0.3);
-    --glass-bg: hsl(210 25% 97% / 0.85);
-    --glass-border: hsl(210 20% 90% / 0.3);
+    --ocean-gradient: linear-gradient(135deg, hsl(222.35294 80.95238% 16.47059%), hsl(222 54% 28%));
+    --sky-gradient: linear-gradient(180deg, hsl(42 31% 96%), hsl(39 46% 89%));
+    --section-bg: hsl(42 31% 96%);
+
+    --shadow-soft: 0 10px 30px -20px hsl(222.35294 80.95238% 16.47059% / 0.38);
+    --shadow-ocean: 0 16px 40px -24px hsl(222.35294 80.95238% 16.47059% / 0.50);
+    --shadow-medium: var(--shadow-soft);
+    --shadow-hover: var(--shadow-ocean);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    /* Navy dark mode with golden accents */
-    --background: 252 40% 8%;
-    --foreground: 45 25% 95%;
-
-    --card: 252 40% 12%;
-    --card-foreground: 45 25% 95%;
-
-    --popover: 252 40% 12%;
-    --popover-foreground: 45 25% 95%;
-
-    --primary: 252 65% 25%;
-    --primary-foreground: 45 25% 95%;
-
-    --secondary: 252 20% 15%;
-    --secondary-foreground: 45 25% 95%;
-
-    --muted: 252 20% 15%;
-    --muted-foreground: 45 15% 70%;
-
-    --accent: 45 85% 70%;
-    --accent-foreground: 252 40% 8%;
-
-    --destructive: 0 60% 55%;
-    --destructive-foreground: 45 25% 95%;
-
-    --border: 252 20% 20%;
-    --input: 252 20% 20%;
-    --ring: 45 85% 70%;
-
-    /* Navy dark design tokens with grays */
-    --cozy-cream: 210 15% 15%;
-    --cozy-beige: 210 20% 25%;
-    --cozy-sage: 120 10% 35%;
-    --cozy-blue: 252 65% 25%;
-    --cozy-peach: 35 50% 45%;
-    --cozy-warm: 210 25% 30%;
-    --cozy-accent: 45 85% 70%;
-    --cozy-text: 210 25% 85%;
-
-    --hero-gradient: linear-gradient(135deg, hsl(252 65% 15%), hsl(45 85% 35%), hsl(210 20% 25%));
-    --hero-overlay: linear-gradient(135deg, hsl(252 65% 12% / 0.8), hsl(45 85% 25% / 0.7));
-    --section-bg: hsl(210 20% 10%);
-    --feature-bg: hsl(210 20% 12%);
-    --text-overlay: hsl(210 25% 95%);
-    --shadow-soft: 0 4px 25px hsl(0 0% 0% / 0.4);
-    --shadow-medium: 0 10px 40px hsl(0 0% 0% / 0.5);
-    --shadow-hover: 0 15px 50px hsl(0 0% 0% / 0.6);
-    --glow-primary: 0 0 30px hsl(45 85% 70% / 0.4);
-    --glass-bg: hsl(210 20% 12% / 0.85);
-    --glass-border: hsl(210 25% 95% / 0.1);
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -146,63 +78,54 @@
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Quicksand', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.6;
+    @apply bg-background text-foreground antialiased;
+    font-family: "DM Sans", system-ui, sans-serif;
   }
 
   html {
     scroll-behavior: smooth;
   }
 
-  /* Enhanced custom styles for premium vacation site */
-  .hero-bg {
-    background: var(--hero-gradient);
-    position: relative;
+  .display-title,
+  main h2 {
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 
-  .hero-bg::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--hero-overlay);
-    z-index: 1;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
+  ::selection {
+    @apply bg-accent text-accent-foreground;
   }
 
   .section-bg {
     background: var(--section-bg);
   }
 
+  /* Cards: flat, light border, soft navy shadow (as on Biały Koral) */
   .feature-card {
-    @apply bg-gradient-to-br from-card/90 to-muted/30 backdrop-blur-sm border border-border/50 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-500 hover:scale-[1.02] hover:border-primary/40;
-  }
-
-  .glass-card {
-    @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-xl shadow-xl hover:bg-white/15 transition-all duration-300;
-  }
-
-  .glow-effect {
-    @apply shadow-[0_0_30px_-5px_hsl(var(--primary)/0.4)] hover:shadow-[0_0_50px_-5px_hsl(var(--primary)/0.7)] transition-all duration-500 hover:scale-105;
-  }
-
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary via-blue-600 to-cyan-500 bg-clip-text text-transparent;
-  }
-
-  .page-enter {
-    @apply animate-[fade-in_0.6s_ease-out];
+    @apply rounded-lg border border-border bg-card p-6 text-card-foreground shadow-soft transition-shadow duration-300 hover:shadow-ocean;
   }
 
   .pricing-card {
-    @apply bg-gradient-to-br from-white to-blue-50 dark:from-card dark:to-muted/30 border-2 border-primary/20 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:border-primary/40 relative overflow-hidden;
+    @apply rounded-lg border border-border bg-card p-6 shadow-soft;
   }
 
-  /* Leaflet map styles */
+  .glass-card {
+    @apply rounded-lg border border-border bg-card shadow-soft;
+  }
+
+  .glow-effect {
+    @apply transition-colors;
+  }
+
+  .gradient-text {
+    @apply text-primary;
+  }
+
+  .page-enter {
+    @apply animate-[fade-in_0.4s_ease-out];
+  }
+
   .leaflet-container {
     border-radius: var(--radius);
   }

@@ -2,7 +2,7 @@ import PageContent from "@/seo/PageContent";
 import seoRoutes from "@/seo/routes.json";
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
-import FloatingActions from "@/components/FloatingActions";
+import Footer from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -84,7 +84,7 @@ const Contact = () => {
   };
   
   return (
-    <div className="min-h-screen page-enter font-quicksand">
+    <div className="min-h-screen bg-background">
       <Header />
       <PageHero 
         title={seoRoutes.find((route) => route.path === "/kontakt")!.h1}
@@ -265,7 +265,7 @@ const Contact = () => {
           </div>
         </DialogContent>
       </Dialog>
-      <FloatingActions />
+      <Footer />
     </div>
   );
 };

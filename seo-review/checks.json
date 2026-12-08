@@ -1,0 +1,93 @@
+{
+  "results": [
+    {
+      "route": "/",
+      "width": 390,
+      "status": 200,
+      "screenshot": "seo-review/home-390.png"
+    },
+    {
+      "route": "/galeria",
+      "width": 390,
+      "status": 200,
+      "screenshot": "seo-review/galeria-390.png"
+    },
+    {
+      "route": "/cennik",
+      "width": 390,
+      "status": 200,
+      "screenshot": "seo-review/cennik-390.png"
+    },
+    {
+      "route": "/kontakt",
+      "width": 390,
+      "status": 200,
+      "screenshot": "seo-review/kontakt-390.png"
+    },
+    {
+      "route": "/nasze-osrodki",
+      "width": 390,
+      "status": 200,
+      "screenshot": "seo-review/nasze-osrodki-390.png"
+    },
+    {
+      "route": "/rezerwacja",
+      "width": 390,
+      "status": 200,
+      "screenshot": "seo-review/rezerwacja-390.png"
+    },
+    {
+      "route": "/okolica",
+      "width": 390,
+      "status": 200,
+      "screenshot": "seo-review/okolica-390.png"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "seo-review/home-1440.png"
+    },
+    {
+      "route": "/galeria",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "seo-review/galeria-1440.png"
+    },
+    {
+      "route": "/cennik",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "seo-review/cennik-1440.png"
+    },
+    {
+      "route": "/kontakt",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "seo-review/kontakt-1440.png"
+    },
+    {
+      "route": "/nasze-osrodki",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "seo-review/nasze-osrodki-1440.png"
+    },
+    {
+      "route": "/rezerwacja",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "seo-review/rezerwacja-1440.png"
+    },
+    {
+      "route": "/okolica",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "seo-review/okolica-1440.png"
+    }
+  ],
+  "errors": [],
+  "withoutJavaScript": true,
+  "unknownStatus": 404,
+  "galleryLightbox": true,
+  "mobileNavigation": true
+}

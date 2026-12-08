@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ChevronDown, Menu, X, Gem, ArrowUpRight } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,58 +9,67 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+// Layout and look follow Biały Koral: navy bar, wordmark with icon, sand "Rezerwacja" pill.
+const navigation = [
+  { name: "Strona główna", href: "/" },
+  { name: "Galeria", href: "/galeria" },
+  { name: "Cennik", href: "/cennik" },
+  { name: "Okolica", href: "/okolica" },
+  { name: "Kontakt", href: "/kontakt" },
+  { name: "Rezerwacja", href: "/rezerwacja" },
+];
+
+const centerLinks = [
+  { name: "Biała Perła", href: "https://perlarusinowo.pl" },
+  { name: "Biały Koral", href: "https://koralrusinowo.pl" },
+];
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const navigation = [
-    { name: "Strona główna", href: "/" },
-    { name: "Galeria", href: "/galeria" },
-    { name: "Cennik", href: "/cennik" },
-    { name: "Okolica", href: "/okolica" },
-    { name: "Kontakt", href: "/kontakt" },
-  ];
-
-  const centerLinks = [
-    { name: "Biała Perła", href: "https://perlarusinowo.pl" },
-    { name: "Biały Koral", href: "https://koralrusinowo.pl" },
-  ];
+  const { pathname } = useLocation();
 
   return (
-    <header className="bg-primary/95 backdrop-blur-sm border-b border-primary/20 sticky top-0 z-50">
+    <header className="sticky top-0 z-50 border-b border-white/15 bg-primary text-primary-foreground">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex-shrink-0">
-            <Link to="/">
-              <div className="text-2xl font-bold text-primary-foreground">Biały Szafir</div>
-            </Link>
-          </div>
-          
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+        <div className="flex h-[4.25rem] items-center justify-between">
+          <Link to="/" className="flex items-center gap-3">
+            <Gem aria-hidden="true" className="size-6 text-secondary" />
+            <span className="display-title whitespace-nowrap text-3xl leading-none">Biały Szafir</span>
+          </Link>
+
+          <nav aria-label="Nawigacja główna" className="hidden items-center gap-4 lg:flex xl:gap-6">
             {navigation.map((item) => (
               <Link
-                key={item.name}
+                key={item.href}
                 to={item.href}
-                className="text-primary-foreground/90 hover:text-accent transition-colors font-medium"
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={`inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-sm font-medium transition-colors ${
+                  item.href === "/rezerwacja"
+                    ? "rounded-md bg-secondary px-4 text-secondary-foreground hover:bg-white"
+                    : pathname === item.href
+                      ? "underline underline-offset-8"
+                      : "text-white/85 hover:text-white"
+                }`}
               >
                 {item.name}
+                {item.href === "/rezerwacja" && <ArrowUpRight aria-hidden="true" className="size-4" />}
               </Link>
             ))}
-            
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="flex items-center gap-1 text-primary-foreground hover:text-accent hover:bg-primary-foreground/10">
+                <Button variant="ghost" size="sm" className="flex items-center gap-1 text-white/85 hover:bg-white/10 hover:text-white">
                   Nasze ośrodki
                   <ChevronDown className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem asChild>
-                  <Link to="/nasze-osrodki">Nasze ośrodki</Link>
+                  <Link to="/nasze-osrodki" className="cursor-pointer">Wszystkie ośrodki</Link>
                 </DropdownMenuItem>
                 {centerLinks.map((center) => (
                   <DropdownMenuItem key={center.name} asChild>
-                    <a href={center.href} target="_blank" rel="noopener noreferrer">
+                    <a href={center.href} target="_blank" rel="noopener noreferrer" className="cursor-pointer">
                       {center.name}
                     </a>
                   </DropdownMenuItem>
@@ -69,70 +78,52 @@ const Header = () => {
             </DropdownMenu>
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
-            <Button variant="default" size="sm" className="glow-effect" asChild>
-              <Link to="/rezerwacja">Rezerwacja</Link>
-            </Button>
-            <select className="text-sm border-none bg-transparent text-primary-foreground">
-              <option>🇵🇱 PL</option>
-            </select>
-          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="min-h-11 min-w-11 text-white hover:bg-white/10 hover:text-white lg:hidden"
+            aria-label={isMenuOpen ? "Zamknij menu" : "Otwórz menu"}
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
+        </div>
+      </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              className="text-primary-foreground hover:text-accent hover:bg-primary-foreground/10"
-              size="sm"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
+      {isMenuOpen && (
+        <div className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-border bg-background text-foreground lg:hidden">
+          <div className="container mx-auto space-y-1 px-4 pb-3 pt-2">
+            {navigation.map((item) => (
+              <Link
+                key={item.href}
+                to={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
+                className="block px-3 py-2 text-base font-medium text-foreground transition-colors hover:text-primary"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item.name}
+              </Link>
+            ))}
+            <div className="border-t border-border pt-2">
+              <Link to="/nasze-osrodki" onClick={() => setIsMenuOpen(false)} className="block px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary">
+                Nasze ośrodki
+              </Link>
+              {centerLinks.map((center) => (
+                <a
+                  key={center.name}
+                  href={center.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block px-6 py-2 text-sm text-foreground transition-colors hover:text-primary"
+                >
+                  {center.name}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-primary-foreground/20">
-            <nav className="flex flex-col space-y-2">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className="text-primary-foreground/90 hover:text-accent transition-colors py-2"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              
-              <div className="pt-2 border-t border-primary-foreground/20 mt-4">
-                <Link to="/nasze-osrodki" className="text-sm font-medium mb-2 text-primary-foreground block" onClick={() => setIsMenuOpen(false)}>Nasze ośrodki</Link>
-                {centerLinks.map((center) => (
-                  <a
-                    key={center.name}
-                    href={center.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary-foreground/70 hover:text-accent transition-colors py-1 block pl-4"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {center.name}
-                  </a>
-                ))}
-              </div>
-              
-              <div className="pt-4">
-                <Button variant="default" size="sm" className="w-full" asChild>
-                  <Link to="/rezerwacja" onClick={() => setIsMenuOpen(false)}>
-                    Rezerwacja
-                  </Link>
-                </Button>
-              </div>
-            </nav>
-          </div>
-        )}
-      </div>
+      )}
     </header>
   );
 };

@@ -5,7 +5,7 @@ import seoRoutes from "@/seo/routes.json";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
-import FloatingActions from "@/components/FloatingActions";
+import Footer from "@/components/Footer";
 import { Globe } from "lucide-react";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 
@@ -103,7 +103,7 @@ const Gallery: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen page-enter font-quicksand">
+    <div className="min-h-screen bg-background">
       <Header />
       <PageHero 
         title={seoRoutes.find((route) => route.path === "/galeria")!.h1}
@@ -219,8 +219,8 @@ const Gallery: React.FC = () => {
             role="dialog"
             aria-modal="true"
           >
-            <button className="absolute top-4 right-4 text-white/80 hover:text-white text-4xl" onClick={close}>&times;</button>
-            <button className="absolute left-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white text-5xl" onClick={(e) => { e.stopPropagation(); prev(); }}>&#8249;</button>
+            <button type="button" aria-label="Zamknij podgląd" className="absolute top-4 right-4 text-white/80 hover:text-white text-4xl" onClick={close}>&times;</button>
+            <button type="button" aria-label="Poprzednie zdjęcie" className="absolute left-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white text-5xl" onClick={(e) => { e.stopPropagation(); prev(); }}>&#8249;</button>
             <div className="max-w-6xl max-h-[85vh]">
               <img
                 src={current.src}
@@ -232,11 +232,11 @@ const Gallery: React.FC = () => {
                 onClick={(e) => e.stopPropagation()}
               />
             </div>
-            <button className="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white text-5xl" onClick={(e) => { e.stopPropagation(); next(); }}>&#8250;</button>
+            <button type="button" aria-label="Następne zdjęcie" className="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white text-5xl" onClick={(e) => { e.stopPropagation(); next(); }}>&#8250;</button>
           </div>
         )}
       </main>
-      <FloatingActions />
+      <Footer />
     </div>
   );
 };

@@ -2,7 +2,7 @@ import PageContent from "@/seo/PageContent";
 import seoRoutes from "@/seo/routes.json";
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
-import FloatingActions from "@/components/FloatingActions";
+import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import heroNature from "@/assets/hero-nature.jpg";
 
@@ -11,7 +11,7 @@ const OurCenters = () => {
   
 
   return (
-    <div className="min-h-screen page-enter font-quicksand">
+    <div className="min-h-screen bg-background">
       <Header />
       <PageHero 
         title={seoRoutes.find((route) => route.path === "/nasze-osrodki")!.h1}
@@ -21,7 +21,7 @@ const OurCenters = () => {
       <main className="py-16 bg-cozy-cream">
         <PageContent path="/nasze-osrodki" />
       </main>
-      <FloatingActions />
+      <Footer />
     </div>
   );
 };

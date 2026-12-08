@@ -29,7 +29,7 @@
         "paragraphs": [
           "Na terenie Białego Szafiru dostępne są bezpłatne WiFi ze światłowodem i prywatny parking. Między domkami znajduje się trawnik oraz plac zabaw.",
           "Możesz przyjechać ze zwierzęciem po wcześniejszym zgłoszeniu. Przez cały pobyt pupil powinien pozostawać pod nadzorem opiekuna. Opłata za zwierzę wynosi 15 zł za dobę.",
-          "Pobyt trwa minimum 3 doby. W cenie otrzymujesz pościel i ręczniki, miejsce parkingowe, korzystanie z grilla oraz sprzątanie końcowe. Stawki na poszczególne terminy znajdziesz w cenniku na 2026 rok."
+          "Pobyt trwa minimum 3 doby. W cenie otrzymujesz pościel i ręczniki, miejsce parkingowe, korzystanie z grilla oraz sprzątanie końcowe. Stawki na poszczególne terminy znajdziesz w cenniku na 2027 rok."
         ],
         "icon": "users",
         "links": [
@@ -125,13 +125,13 @@
     "description": "Sprawdź sezonowe ceny wynajmu domków Biały Szafir w Rusinowie dla maksymalnie 6 osób. Poznaj warunki rezerwacji i zobacz, co obejmuje cena pobytu.",
     "h1": "Cennik wynajmu domków Biały Szafir w Rusinowie",
     "paragraphs": [
-      "Poznaj cennik domków Biały Szafir w Rusinowie na 2026 rok. Ceny dotyczą całego domku za dobę dla maksymalnie 6 osób. Minimalny pobyt wynosi 3 doby."
+      "Poznaj cennik domków Biały Szafir w Rusinowie na 2027 rok. Ceny dotyczą całego domku za dobę dla maksymalnie 6 osób. Minimalny pobyt wynosi 3 doby."
     ],
     "sections": [
       {
         "heading": "W cenie pobytu",
         "paragraphs": [
-          "Ceny obowiązują w 2026 roku i dotyczą całego domku za dobę dla maksymalnie 6 osób. Na działce są 4 jednakowo wyposażone domki.",
+          "Ceny obowiązują w 2027 roku i dotyczą całego domku za dobę dla maksymalnie 6 osób. Na działce są 4 jednakowo wyposażone domki.",
           "Cena obejmuje pościel i ręczniki, WiFi, miejsce parkingowe, korzystanie z grilla i sprzątanie końcowe. Aneks kuchenny w każdym domku pozwala samodzielnie przygotowywać posiłki."
         ],
         "icon": "home",
@@ -299,13 +299,13 @@
         "heading": "1. Wybierz termin",
         "paragraphs": [
           "Sprawdź wolne terminy Białego Szafiru w systemie online powyżej. Wybierz daty i podaj liczbę gości. Każdy z 4 domków mieści maksymalnie 6 osób i ma takie samo wyposażenie.",
-          "Minimalny pobyt wynosi 3 doby. Cennik na 2026 rok podaje stawki za cały domek za dobę."
+          "Minimalny pobyt wynosi 3 doby. Cennik na 2027 rok podaje stawki za cały domek za dobę."
         ],
         "icon": "calendar",
         "links": [
           {
             "href": "/cennik",
-            "label": "Zobacz cennik 2026"
+            "label": "Zobacz cennik 2027"
           }
         ],
         "image": null
@@ -382,7 +382,7 @@
         "links": [
           {
             "href": "/cennik",
-            "label": "Sprawdź cennik 2026"
+            "label": "Sprawdź cennik 2027"
           }
         ],
         "image": "/media/hero-forest-720.webp"

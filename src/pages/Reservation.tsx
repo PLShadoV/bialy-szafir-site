@@ -3,7 +3,7 @@ import seoRoutes from "@/seo/routes.json";
 import { useEffect } from "react";
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
-import FloatingActions from "@/components/FloatingActions";
+import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import heroForest from "@/assets/hero-forest.jpg";
 
@@ -87,7 +87,7 @@ const Reservation = () => {
   }, []);
 
   return (
-    <div className="min-h-screen page-enter font-quicksand">
+    <div className="min-h-screen bg-background">
       <Header />
 
       <PageHero
@@ -102,7 +102,7 @@ const Reservation = () => {
 
             {/* ===== ROOMADMIN ===== */}
             <div className="w-full">
-              <div className="bg-white rounded-xl border border-primary/20 p-4 md:p-6">
+              <div className="rounded-xl border border-border bg-card p-2 shadow-soft md:p-4">
                 <h2 className="text-2xl font-semibold text-center mb-4">
                   System rezerwacji online
                 </h2>
@@ -114,7 +114,7 @@ const Reservation = () => {
                   <iframe
                     id={IFRAME_ID}
                     title="Rezerwacja – widget RoomAdmin"
-                    src="https://roomadmin.pl/widget/reservation-v2/start?fh=3f055f5738d635391c4937700ced3d1e9d603395&style=%7B%22color_accent%22%3A%22%230088cc%22%2C%22color_bg%22%3A%22%23FFFFFF%22%2C%22color_panel_header%22%3A%22%23FFFFFF%22%2C%22color_panel_body%22%3A%22%23FFFFFF%22%2C%22rounded_corners%22%3A%223%22%7D&filter=%7B%22room_type_id_in%22%3A%5B%223%22%5D%7D&lang=pl"
+                    src="https://roomadmin.pl/widget/reservation-v2/start?fh=3f055f5738d635391c4937700ced3d1e9d603395&style=%7B%22color_accent%22%3A%22%23081c4c%22%2C%22color_bg%22%3A%22%23FFFFFF%22%2C%22color_panel_header%22%3A%22%23FFFFFF%22%2C%22color_panel_body%22%3A%22%23FFFFFF%22%2C%22rounded_corners%22%3A%223%22%7D&filter=%7B%22room_type_id_in%22%3A%5B%223%22%5D%7D&lang=pl"
                     style={{
                       width: "100%",
                       minHeight: "320px",
@@ -131,7 +131,7 @@ const Reservation = () => {
         <PageContent path="/rezerwacja" />
       </main>
 
-      <FloatingActions />
+      <Footer />
     </div>
   );
 };

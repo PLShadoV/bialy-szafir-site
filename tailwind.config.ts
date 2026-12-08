@@ -26,7 +26,8 @@ export default {
 				foreground: 'hsl(var(--foreground))',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
-					foreground: 'hsl(var(--primary-foreground))'
+					foreground: 'hsl(var(--primary-foreground))',
+					hover: 'hsl(var(--primary-hover))'
 				},
 				secondary: {
 					DEFAULT: 'hsl(var(--secondary))',
@@ -72,8 +73,16 @@ export default {
 				'cozy-text': 'hsl(var(--cozy-text))'
 			},
 			fontFamily: {
-				'quicksand': ['Quicksand', 'sans-serif'],
-				'nunito': ['Nunito', 'sans-serif']
+				'quicksand': ['"DM Sans"', 'system-ui', 'sans-serif'],
+				'nunito': ['"DM Sans"', 'system-ui', 'sans-serif']
+			},
+			backgroundImage: {
+				'ocean-gradient': 'var(--ocean-gradient)',
+				'sky-gradient': 'var(--sky-gradient)'
+			},
+			boxShadow: {
+				'soft': 'var(--shadow-soft)',
+				'ocean': 'var(--shadow-ocean)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

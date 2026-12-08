@@ -1,93 +1,46 @@
-import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import Map from "./Map";
 
-const Contact = () => {
-  return (
-    <section id="kontakt" className="py-20 section-bg">
-      <div className="container mx-auto px-4">
-        {/* Location section */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 gradient-text">
-            Lokalizacja
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Znajdź nas w malowniczym Rusinowie nad Bałtykiem
-          </p>
+// Contact block as on Biały Koral: three cards with a round navy icon, then one button.
+const items = [
+  { Icon: Mail, title: "Napisz do nas", body: <a href="mailto:info@szafirrusinowo.pl" className="text-primary hover:text-primary-hover">info@szafirrusinowo.pl</a> },
+  { Icon: Phone, title: "Zadzwoń", body: <a href="tel:+48504201117" className="text-primary hover:text-primary-hover">+48 504 201 117</a> },
+  { Icon: MapPin, title: "Odwiedź nas", body: <p className="text-muted-foreground">ul. Sosnowa 19<br />76-107 Rusinowo</p> },
+];
+
+const Contact = ({ showMap = true }: { showMap?: boolean }) => (
+  <section id="kontakt" className="scroll-mt-20 bg-background py-16">
+    <div className="container mx-auto px-4">
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-12 text-center">
+          <h2 className="mb-4 text-3xl font-bold text-primary md:text-4xl">Skontaktuj się z nami</h2>
+          <p className="text-lg text-muted-foreground">Masz pytania o termin albo dojazd? Chętnie pomożemy.</p>
         </div>
-
-        <div className="max-w-4xl mx-auto mb-16">
-          <Map />
+        <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {items.map(({ Icon, title, body }) => (
+            <Card key={title} className="shadow-soft transition-all duration-300 hover:shadow-ocean">
+              <CardContent className="p-6 text-center">
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-ocean-gradient p-3">
+                  <Icon aria-hidden="true" className="h-6 w-6 text-white" />
+                </div>
+                <h3 className="mb-2 font-semibold">{title}</h3>
+                {body}
+              </CardContent>
+            </Card>
+          ))}
         </div>
-
-        {/* Contact section */}
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4 gradient-text">
-              Skontaktuj się z nami
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Masz pytania? Chętnie pomożemy!
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Email */}
-            <div className="feature-card rounded-lg p-8 text-center">
-              <div className="flex justify-center mb-4">
-                <Mail className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-foreground">
-                E-mail
-              </h3>
-              <a 
-                href="mailto:info@szafirrusinowo.pl" 
-                className="text-primary hover:text-primary/80 transition-colors"
-              >
-                info@szafirrusinowo.pl
-              </a>
-            </div>
-
-            {/* Phone */}
-            <div className="feature-card rounded-lg p-8 text-center">
-              <div className="flex justify-center mb-4">
-                <Phone className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-foreground">
-                Telefon
-              </h3>
-              <a 
-                href="tel:+48504201117" 
-                className="text-primary hover:text-primary/80 transition-colors"
-              >
-                +48 504 201 117
-              </a>
-            </div>
-
-            {/* Address */}
-            <div className="feature-card rounded-lg p-8 text-center">
-              <div className="flex justify-center mb-4">
-                <MapPin className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-foreground">
-                Adres
-              </h3>
-              <div className="text-muted-foreground">
-                <p>ul. Sosnowa 19</p>
-                <p>76-107 Rusinowo</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="text-center mt-12">
-            <Button size="lg" className="glow-effect">
-              <a href="/kontakt">Zadaj pytanie</a>
-            </Button>
-          </div>
+        {showMap && <div className="mb-8"><Map /></div>}
+        <div className="text-center">
+          <Button asChild variant="reserve" size="lg">
+            <Link to="/kontakt">Zadaj pytanie</Link>
+          </Button>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Contact;
